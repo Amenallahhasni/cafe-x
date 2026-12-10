@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>PROJECT Café — Specialty Coffee & Kitchen</title>
+<meta name="description" content="PROJECT Café — specialty coffee, artisan kitchen, warm atmosphere. Mobile-first experience." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">P<span class="brand-dot">·</span>R<span class="brand-dot">·</span>O<span class="brand-dot">·</span>J<span class="brand-dot">·</span>E<span class="brand-dot">·</span>C<span class="brand-dot">·</span>T</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#moments">Moments</a>
+    <a href="#visit">Visit</a>
+    <a href="#visit" class="nav-cta">Reserve</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="hero-kicker">Specialty Coffee · Artisan Kitchen</p>
+    <h1 class="hero-title">Where every cup<br /><em>tells a story</em></h1>
+    <p class="hero-sub">Small-batch roasts, slow mornings, honest food. Crafted for the people who make this neighbourhood home.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+      <a href="#visit" class="btn btn-ghost">Book a Table</a>
+    </div>
+    <div class="hero-hint"><span class="hint-pulse"></span> drag the cup · it's yours to spin</div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about" id="about">
+  <div class="container">
+    <p class="kicker reveal">Our Story</p>
+    <h2 class="reveal">A café built on<br /><span class="accent">ritual &amp; warmth</span></h2>
+    <p class="lead reveal">PROJECT began with one espresso machine, two friends, and a stubborn belief: coffee should be an experience, not a transaction. Today we roast in-house, bake every morning, and greet every guest by name.</p>
+    <div class="stats reveal">
+      <div class="stat"><strong data-count="12">0</strong><span>single origins</span></div>
+      <div class="stat"><strong data-count="48">0</strong><span>seats, warm light</span></div>
+      <div class="stat"><strong data-count="7">0</strong><span>days a week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="section menu" id="menu">
+  <div class="container">
+    <p class="kicker reveal">The Menu</p>
+    <h2 class="reveal">Crafted in <span class="accent">small batches</span></h2>
+    <div class="menu-tabs reveal" role="tablist">
+      <button class="tab active" data-tab="coffee" role="tab">Coffee</button>
+      <button class="tab" data-tab="brunch" role="tab">Brunch</button>
+      <button class="tab" data-tab="dessert" role="tab">Dessert</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOMENTS (horizontal scroll) ===== -->
+<section class="section moments" id="moments">
+  <div class="container">
+    <p class="kicker reveal">Moments</p>
+    <h2 class="reveal">Life at <span class="accent">PROJECT</span></h2>
+  </div>
+  <div class="moments-track reveal" id="momentsTrack">
+    <figure class="moment m1"><div class="moment-art">☕</div><figcaption>Morning pour-overs</figcaption></figure>
+    <figure class="moment m2"><div class="moment-art">🥐</div><figcaption>Ovens at 6 a.m.</figcaption></figure>
+    <figure class="moment m3"><div class="moment-art">🌿</div><figcaption>The courtyard table</figcaption></figure>
+    <figure class="moment m4"><div class="moment-art">🌙</div><figcaption>Late-night lattes</figcaption></figure>
+    <figure class="moment m5"><div class="moment-art">🎶</div><figcaption>Sunday vinyl sets</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="section visit" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-info">
+      <p class="kicker reveal">Visit Us</p>
+      <h2 class="reveal">Save your <span class="accent">seat</span></h2>
+      <ul class="visit-list reveal">
+        <li><strong>Hours</strong><span>Mon–Fri 7:30–22:00 · Sat–Sun 8:00–23:00</span></li>
+        <li><strong>Address</strong><span>12 Aroma Lane, Your City</span></li>
+        <li><strong>Phone</strong><span>+00 000 000 000</span></li>
+        <li><strong>Email</strong><span>hello@project-cafe.com</span></li>
+      </ul>
+    </div>
+    <form class="reserve-card reveal" id="reserveForm" aria-label="Reservation form">
+      <h3>Book a table</h3>
+      <label>Name<input type="text" name="name" required placeholder="Your name" /></label>
+      <div class="row">
+        <label>Date<input type="date" name="date" required /></label>
+        <label>Guests
+          <select name="guests"><option>2</option><option>3</option><option>4</option><option>6+</option></select>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-full" type="submit">Reserve now</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <a class="brand" href="#top">PROJECT</a>
+  <p>Crafted with warmth · © 2026 PROJECT Café</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
