@@ -1,43 +1,45 @@
 /* ============================================================
-   PROJECT Café Lounge — refined design system (React build)
-   Palette: Smoked Walnut, Warm Alabaster & Brushed Brass
-   Type: Cormorant Garamond (display) + Plus Jakarta Sans (body)
-   Themes: light (default) + dark via [data-theme="dark"]
-   RTL: Arabic flips via [dir="rtl"] logical overrides
+   KISSA — Nocturnal Tokyo Listening Bar & Espresso Lounge
+   Palette: Deep Obsidian (#08080A), Smoked Charcoal (#121216),
+            Tungsten Amber (#F59E0B), Crimson Vinyl (#DC2626),
+            Muted Silver (#A1A1AA)
+   Type: Cormorant Garamond (display) + Inter (body)
    ============================================================ */
 
 :root {
-  --primary: #8C6239;
-  --primary-deep: #6E4B2A;
-  --espresso: #1A1715;
-  --bg: #F6F3EE;
-  --bg-soft: #ECE6DC;
-  --card: #FFFFFF;
-  --fg: #1A1715;
-  --muted: #6E655D;
-  --border: #E0D8CC;
-  --accent: #B0895A;
-  --overlay: rgba(17, 16, 15, .58);
-  --shadow: 0 18px 44px -18px rgba(26, 23, 21, .28);
-  --radius: 16px;
+  --primary: #F59E0B;
+  --primary-deep: #D97706;
+  --crimson: #DC2626;
+  --espresso: #F4F4F5;
+  --bg: #08080A;
+  --bg-soft: #0E0E12;
+  --card: rgba(18, 18, 22, 0.78);
+  --fg: #F4F4F5;
+  --muted: #A1A1AA;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #F59E0B;
+  --overlay: rgba(8, 8, 10, 0.72);
+  --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+  --radius: 14px;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --header-h: 62px;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --header-h: 64px;
 }
 
-[data-theme="dark"] {
-  --primary: #C8A26E;
-  --primary-deep: #B0895A;
-  --espresso: #EDE8E0;
-  --bg: #11100F;
-  --bg-soft: #181614;
-  --card: #1E1B18;
-  --fg: #EDE8E0;
-  --muted: #9A9084;
-  --border: #2E2924;
-  --accent: #C8A26E;
-  --overlay: rgba(10, 9, 8, .68);
-  --shadow: 0 18px 44px -14px rgba(0, 0, 0, .72);
+[data-theme="light"] {
+  --primary: #B45309;
+  --primary-deep: #92400E;
+  --crimson: #B91C1C;
+  --espresso: #18181B;
+  --bg: #F4F1EA;
+  --bg-soft: #EAE5DC;
+  --card: rgba(255, 255, 255, 0.82);
+  --fg: #18181B;
+  --muted: #52525B;
+  --border: rgba(24, 24, 27, 0.1);
+  --accent: #B45309;
+  --overlay: rgba(24, 24, 27, 0.55);
+  --shadow: 0 18px 44px -18px rgba(24, 24, 27, 0.22);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -618,4 +620,276 @@ h4 { font-family: var(--font-display); margin-bottom: .3rem; }
   .receipt-items { margin: 2mm 0; }
   .receipt-foot { text-align: center; margin-top: 3mm; }
   .no-print { display: none !important; }
+}
+
+
+/* ============================================================
+   KISSA NOCTURNAL LISTENING BAR — ENHANCEMENTS
+   ============================================================ */
+body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(220, 38, 38, 0.06), transparent 45%);
+  background-attachment: fixed;
+  padding-bottom: 72px; /* room for sticky Now Spinning bar */
+}
+
+.card, .feature-card, .menu-card, .cart-line {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+
+.kicker, .meta-caps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- Atmospheric Hero ---------- */
+.kissaten-hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 5rem 1.5rem 6rem;
+  overflow: hidden;
+  background: #08080A;
+}
+.kissaten-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.38;
+  filter: saturate(0.75) contrast(1.08);
+  transform: scale(1.03);
+}
+.kissaten-hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.22) 0%, rgba(220, 38, 38, 0.12) 32%, rgba(8, 8, 10, 0.92) 72%),
+    linear-gradient(to bottom, rgba(8, 8, 10, 0.45), #08080A);
+  pointer-events: none;
+}
+.kissaten-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+.kissaten-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.01em;
+  color: #F4F4F5;
+  margin-bottom: 1.25rem;
+}
+.kissaten-hero p.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: #A1A1AA;
+  max-width: 540px;
+  margin: 0 auto 2.25rem;
+}
+.btn-amber-glow {
+  background: var(--primary);
+  color: #08080A;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.42), 0 12px 28px -10px rgba(245, 158, 11, 0.5);
+}
+.btn-amber-glow:hover {
+  background: #FBBF24;
+  box-shadow: 0 0 42px rgba(245, 158, 11, 0.62), 0 14px 32px -10px rgba(245, 158, 11, 0.65);
+}
+
+/* ---------- Now Spinning Sticky Audio Bar ---------- */
+.now-spinning-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(12, 12, 16, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  color: #F4F4F5;
+}
+.now-spinning-inner {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.vinyl-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #DC2626 0 22%, #18181B 24% 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+}
+.vinyl-disc.spinning {
+  animation: spinSlow 6s linear infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+.eq-bars span {
+  width: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+  height: 4px;
+  transition: height 0.2s;
+}
+.eq-bars.playing span:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite alternate; }
+.eq-bars.playing span:nth-child(2) { animation: eqPulse 0.65s ease-in-out 0.15s infinite alternate; }
+.eq-bars.playing span:nth-child(3) { animation: eqPulse 1.1s ease-in-out 0.3s infinite alternate; }
+.eq-bars.playing span:nth-child(4) { animation: eqPulse 0.75s ease-in-out 0.1s infinite alternate; }
+@keyframes eqPulse {
+  from { height: 4px; }
+  to { height: 16px; }
+}
+.tracklist-drawer {
+  border-top: 1px solid var(--border);
+  background: rgba(8, 8, 10, 0.96);
+  padding: 1rem 0 1.25rem;
+}
+.tracklist-grid {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  display: grid;
+  gap: 0.5rem;
+}
+.track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  text-align: left;
+  width: 100%;
+  transition: background 0.2s, border-color 0.2s;
+}
+.track-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.track-row.active {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* ---------- Curated Pairing Menu ---------- */
+.pairing-tabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.pairing-tab {
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.pairing-tab.active {
+  background: var(--primary);
+  color: #08080A;
+  font-weight: 600;
+}
+.pairing-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.pairing-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  backdrop-filter: blur(18px);
+}
+.tasting-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tasting-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: var(--primary);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+/* ---------- Booth & Table Selector ---------- */
+.zone-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.zone-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.zone-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  transform: translateY(-2px);
+}
+.zone-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+}
+.zone-drawer {
+  width: min(420px, 100%);
+  height: 100%;
+  background: #121216;
+  border-left: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
