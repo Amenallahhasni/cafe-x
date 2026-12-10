@@ -1,43 +1,43 @@
 /* ============================================================
-   PROJECT Café — mobile-first design system (React build)
-   Palette: warm espresso brown + cream (ui-ux-pro-max Bakery/Cafe)
-   Type: Playfair Display (display) + Karla (body)
+   PROJECT Café Lounge — refined design system (React build)
+   Palette: Smoked Walnut, Warm Alabaster & Brushed Brass
+   Type: Cormorant Garamond (display) + Plus Jakarta Sans (body)
    Themes: light (default) + dark via [data-theme="dark"]
    RTL: Arabic flips via [dir="rtl"] logical overrides
    ============================================================ */
 
 :root {
-  --primary: #92400E;
-  --primary-deep: #78350F;
-  --espresso: #3E2A1E;
-  --bg: #FFF6E9;
-  --bg-soft: #FBEEDB;
+  --primary: #8C6239;
+  --primary-deep: #6E4B2A;
+  --espresso: #1A1715;
+  --bg: #F6F3EE;
+  --bg-soft: #ECE6DC;
   --card: #FFFFFF;
-  --fg: #43301F;
-  --muted: #8A6D55;
-  --border: #F0DFC8;
-  --accent: #C97B2D;
-  --overlay: rgba(46, 28, 14, .55);
-  --shadow: 0 18px 44px -18px rgba(62, 42, 30, .35);
-  --radius: 22px;
-  --font-display: 'Playfair Display', serif;
-  --font-body: 'Karla', sans-serif;
-  --header-h: 58px;
+  --fg: #1A1715;
+  --muted: #6E655D;
+  --border: #E0D8CC;
+  --accent: #B0895A;
+  --overlay: rgba(17, 16, 15, .58);
+  --shadow: 0 18px 44px -18px rgba(26, 23, 21, .28);
+  --radius: 16px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --header-h: 62px;
 }
 
 [data-theme="dark"] {
-  --primary: #E08E3C;
-  --primary-deep: #C97B2D;
-  --espresso: #F2E4CE;
-  --bg: #201512;
-  --bg-soft: #2A1D17;
-  --card: #2B1F19;
-  --fg: #F2E4CE;
-  --muted: #B9A28A;
-  --border: #3E2E24;
-  --accent: #E08E3C;
-  --overlay: rgba(12, 7, 4, .6);
-  --shadow: 0 18px 44px -14px rgba(0, 0, 0, .65);
+  --primary: #C8A26E;
+  --primary-deep: #B0895A;
+  --espresso: #EDE8E0;
+  --bg: #11100F;
+  --bg-soft: #181614;
+  --card: #1E1B18;
+  --fg: #EDE8E0;
+  --muted: #9A9084;
+  --border: #2E2924;
+  --accent: #C8A26E;
+  --overlay: rgba(10, 9, 8, .68);
+  --shadow: 0 18px 44px -14px rgba(0, 0, 0, .72);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }

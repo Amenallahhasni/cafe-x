@@ -52,7 +52,7 @@ export default function Cart() {
     return (
       <section className="section">
         <div className="container card pad center-text">
-          <h2>{t("cart.success")} 🎉</h2>
+          <h2>{t("cart.success")}</h2>
           <p className="muted mt-1">{t("cart.successCode")}</p>
           <p className="order-code">{placed.code}</p>
           <div className="row center mt-2">
@@ -72,7 +72,7 @@ export default function Cart() {
 
         {!lines.length ? (
           <div className="card pad center-text">
-            <p className="mt-1">🛒 {t("cart.empty")}</p>
+            <p className="mt-1">{t("cart.empty")}</p>
             <Link to="/menu" className="btn btn-primary mt-2">{t("cart.emptyCta")}</Link>
           </div>
         ) : (

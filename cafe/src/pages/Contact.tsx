@@ -64,8 +64,8 @@ export default function Contact() {
               <li><strong>{t("contact.email")}</strong><span>{s?.email ?? "—"}</span></li>
             </ul>
             <div className="contact-actions mt-2">
-              <a className="btn btn-primary btn-full" href={`tel:${phone.replace(/\s/g, "")}`}>📞 {t("contact.call")}</a>
-              <a className="btn btn-ghost btn-full" href={waHref} target="_blank" rel="noreferrer">💬 {t("contact.whatsapp")}</a>
+              <a className="btn btn-primary btn-full" href={`tel:${phone.replace(/\s/g, "")}`}>{t("contact.call")}</a>
+              <a className="btn btn-ghost btn-full" href={waHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
             </div>
           </div>
         </div>

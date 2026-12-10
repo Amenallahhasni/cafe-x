@@ -75,7 +75,8 @@ export default function Waiter() {
           </div>
           <div className="row">
             <button className="bell-btn" onClick={() => setBellOpen((v) => !v)} aria-label={t("notify.title")}>
-              🔔{unread > 0 && <span className="notif-badge">{unread}</span>}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              {unread > 0 && <span className="notif-badge">{unread}</span>}
             </button>
             <button className="btn btn-ghost" onClick={() => signOut()}>Sign out</button>
           </div>
@@ -167,7 +168,7 @@ export default function Waiter() {
                           <span className="muted">{(l.qty * l.unit_price).toFixed(2)}</span>
                         </div>
                       ))}
-                      {o.note && <p className="muted small">📝 {o.note}</p>}
+                      {o.note && <p className="muted small">Note: {o.note}</p>}
                       <div className="row-between total-row">
                         <span>{t("wt.total")}</span><strong>{o.total.toFixed(2)}</strong>
                       </div>
